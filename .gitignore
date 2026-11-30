@@ -1,6 +1,18 @@
+# Lean 4 / Lake / Elan
 .lake/
 .elan/
 build/
 *.olean
 *.ilean
 *.trace
+*.hash
+*.ir
+*.c
+*.o
+
+# OS / Editor
+.DS_Store
+*.swp
+*~
+.vscode/
+.idea/
