@@ -17,8 +17,12 @@ deliberately does **not** claim a proof of either `P = NP` or `P != NP`.
 
 The current executable Lean code proves only sound *conditional* facts, such
 as: a polynomial-time algorithm for an NP-complete language implies `P = NP`
-(provided the stated reduction interface is sound), and an NP language outside
-P implies `P != NP`.  These are foundations for a real proof, not a solution.
+(provided the stated reduction interface is sound), an NP language outside P
+implies `P != NP`, `ConcreteVP ⊆ ConcreteVNP`, a `(2 + 5s)`-gate integer
+arithmetization of `s`-gate Boolean circuits, and conditional `VP != VNP` /
+superpolynomial circuit lower-bound routes to `P != NP` via explicit
+`WitnessSimulationBridge` or `CircuitLiftBridge` assumptions.  These are
+foundations for a real proof, not a solution.
 
 ## Architecture
 
@@ -33,7 +37,10 @@ src/
     Language.lean              # languages, classes, inclusion
     Classes.lean               # P/NP interface and elementary results
     Reductions.lean            # reductions and completeness
-    Algebraic/Valiant.lean     # VP--VNP boundary, no Boolean leap
+    Algebraic/
+      Valiant.lean             # VP--VNP boundary & WitnessSimulationBridge
+      ArithmeticCircuits.lean  # concrete circuits, ConcreteVP/ConcreteVNP
+      BoolArithmetization.lean # Boolean DAG to (2 + 5s)-gate Int circuit
     Audit/ExternalArtifacts.lean
   PNP/PvsNP/                   # target-specific P-vs-NP development
     Canonical/BooleanProblem.lean
