@@ -1,0 +1,6 @@
+name = "pnp_formalization_audit"
+defaultTargets = ["PNP"]
+srcDir = "src"
+
+[[lean_lib]]
+name = "PNP"
