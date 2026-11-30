@@ -12,9 +12,16 @@ if ! command -v lake >/dev/null 2>&1; then
   exit 2
 fi
 
-if rg -n --glob '*.lean' '^\s*(axiom|sorry|admit)\b' src; then
-  echo "Refusing verification: trusted source contains sorry, admit, or axiom." >&2
-  exit 1
+if command -v rg >/dev/null 2>&1; then
+  if rg -n --glob '*.lean' '^\s*(axiom|sorry|admit)\b' src; then
+    echo "Refusing verification: trusted source contains sorry, admit, or axiom." >&2
+    exit 1
+  fi
+else
+  if grep -rnE --include='*.lean' '^[[:space:]]*(axiom|sorry|admit)\b' src; then
+    echo "Refusing verification: trusted source contains sorry, admit, or axiom." >&2
+    exit 1
+  fi
 fi
 
 lake build

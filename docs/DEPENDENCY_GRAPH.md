@@ -21,12 +21,16 @@ NP witness L (Open)
   └── L ∉ P (Open lower bound)
         └── P != NP (formal: p_ne_np_of_np_witness)
 
-Arithmetic circuit definitions over a field (Open)
-  ├── VP ⊆ VNP (Open for exact chosen definitions)
-  ├── VP ⊊ VNP (external candidate; not imported)
-  │     └── VP != VNP (formal: vp_ne_vnp_of_valiant)
-  └── valid VP--VNP → Boolean P--NP transfer (Open; no general theorem known)
-        └── P != NP (conditional only: p_ne_np_of_valiant_and_transfer)
+Concrete straight-line arithmetic circuits (formal: ArithmeticCircuits.lean)
+  ├── ConcreteVP ⊆ ConcreteVNP (formal: concrete_vp_subset_vnp)
+  ├── Superpolynomial VNP lower bound (external assumption: HC_m / Perm_m)
+  │     └── ConcreteVP ≠ ConcreteVNP (formal: concrete_vp_ne_vnp_of_superpoly_vnp_witness)
+  ├── Route 3A: WitnessSimulationBridge (VNP → NP, P → VP) + VP ≠ VNP
+  │     └── P != NP (formal: negative_resolution_of_vp_ne_vnp_and_witness_bridge)
+  └── Route 3B: Bool-to-Int DAG arithmetization (formal: arithmetize_bool_circuit, 2 + 5s gates)
+        ├── P ⊆ P/poly Boolean circuit compilation (Open: CircuitLiftBridge.boolFamilyOfP)
+        └── Degree-bounded lift from {0,1} circuits to target VNP family (Open: liftArithmetizedToVP)
+              └── P != NP (formal: negative_resolution_of_superpoly_circuit_lower_bound)
 ```
 
 ## Formal declarations currently available
@@ -39,14 +43,16 @@ Arithmetic circuit definitions over a field (Open)
 | `p_ne_np_of_np_witness` | theorem | Witness-based lower-bound route |
 | `ReductionModel.pullbackP` | required lemma/field | Reduction composition and closure fact |
 | `p_eq_np_of_np_complete_in_p` | theorem | The SAT/NP-complete route |
-| `vp_ne_vnp_of_valiant` | theorem | Proper inclusion implies inequivalence |
-| `ValiantToCookTransfer.separates_boolean` | required theorem/field | Missing bridge from algebraic to Boolean result |
-| `p_ne_np_of_valiant_and_transfer` | theorem | Conditional composition only |
+| `valiant_iff_vp_ne_vnp` | theorem | Equivalence `VP ⊂ VNP ↔ VP ≠ VNP` |
+| `concrete_vp_subset_vnp` | theorem | Proved `ConcreteVP ⊆ ConcreteVNP` for straight-line circuits |
+| `concrete_vp_ne_vnp_of_superpoly_vnp_witness` | theorem | Superpolynomial VNP lower bound implies `ConcreteVP ≠ ConcreteVNP` |
+| `arithmetize_bool_circuit` | theorem | `s`-gate Boolean circuit compiles to `(2 + 5s)`-gate `Int` circuit |
+| `WitnessSimulationBridge` | hypothesis structure | Factored `VNP → NP` and `P → VP` bridge |
+| `CircuitLiftBridge` | hypothesis structure | Factored `P ⊆ P/poly` + degree-bounded algebraic lift |
+| `negative_resolution_of_vp_ne_vnp_and_witness_bridge` | theorem | Constructive `VP ≠ VNP ⟹ P ≠ NP` via witness simulation |
+| `negative_resolution_of_superpoly_circuit_lower_bound` | theorem | Superpolynomial circuit lower bound + circuit lift implies `P ≠ NP` |
 
 ## Barriers that any claimed lower-bound route must address
-
-These are not currently Lean theorems in this repository; they are research
-constraints to document against a proposed proof.
 
 1. **Relativization:** a technique whose proof relativizes cannot resolve the
    question alone, because there are oracles with opposite P/NP relationships.
@@ -54,6 +60,6 @@ constraints to document against a proposed proof.
    method conflicts with standard pseudorandomness assumptions.
 3. **Algebrization:** some non-relativizing methods still algebrize and face a
    stronger barrier.
-
-The project must formalize exact versions before relying on any of them as a
-lemma or exclusion argument.
+4. **Degree blowup in naive arithmetization:** `arithmetize_bool_circuit` keeps
+   gate count linear (`2 + 5s`), but syntactic degree can grow exponentially in
+   circuit depth unless degree reduction or low-depth simulation is proved.

@@ -29,4 +29,27 @@ theorem challenge_algebraicTransferRoute (M : ComplexityModel Input)
     (A : AlgebraicModel Family) : AlgebraicTransferRouteStatement M A := by
   sorry
 
+theorem challenge_concreteVPSubsetVNP {R : Type u} (ops : SemiringOps R) :
+    ConcreteVPSubsetVNPStatement ops := by
+  sorry
+
+theorem challenge_concreteSuperpolySeparation {R : Type u} (ops : SemiringOps R)
+    (f : ArithFamily R) (Lower : Nat → Nat → Prop) (m₀ : Nat) :
+    ConcreteSuperpolySeparationStatement ops f Lower m₀ := by
+  sorry
+
+theorem challenge_boolCircuitArithmetization {V : Type u} (b : BoolExpr V) (s : Nat) :
+    BoolCircuitArithmetizationStatement b s := by
+  sorry
+
+theorem challenge_vpNeVNPWitnessBridgeRoute (M : ComplexityModel Input)
+    (A : AlgebraicModel Family) : VPNeVNPWitnessBridgeRouteStatement M A := by
+  sorry
+
+theorem challenge_superpolyCircuitLiftRoute (M : ComplexityModel Input)
+    (L : Language Input) (f : ArithFamily Int)
+    (Lower : Nat → Nat → Prop) (m₀ : Nat) :
+    SuperpolyCircuitLiftRouteStatement M L f Lower m₀ := by
+  sorry
+
 end PNP

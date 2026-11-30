@@ -31,4 +31,31 @@ theorem algebraicTransferRoute (M : ComplexityModel Input)
   intro T h
   exact negative_resolution_of_valiant_and_transfer M A T h
 
+theorem concreteVPSubsetVNP {R : Type u} (ops : SemiringOps R) :
+    ConcreteVPSubsetVNPStatement ops :=
+  concrete_vp_subset_vnp ops
+
+theorem concreteSuperpolySeparation {R : Type u} (ops : SemiringOps R)
+    (f : ArithFamily R) (Lower : Nat → Nat → Prop) (m₀ : Nat) :
+    ConcreteSuperpolySeparationStatement ops f Lower m₀ := by
+  intro hVNP hGrowth hBound
+  exact concrete_vp_ne_vnp_of_superpoly_vnp_witness ops f Lower m₀ hVNP hGrowth hBound
+
+theorem boolCircuitArithmetization {V : Type u} (b : BoolExpr V) (s : Nat) :
+    BoolCircuitArithmetizationStatement b s := by
+  intro hBool
+  exact arithmetize_bool_circuit hBool
+
+theorem vpNeVNPWitnessBridgeRoute (M : ComplexityModel Input)
+    (A : AlgebraicModel Family) : VPNeVNPWitnessBridgeRouteStatement M A := by
+  intro B hNe
+  exact negative_resolution_of_vp_ne_vnp_and_witness_bridge M A B hNe
+
+theorem superpolyCircuitLiftRoute (M : ComplexityModel Input)
+    (L : Language Input) (f : ArithFamily Int)
+    (Lower : Nat → Nat → Prop) (m₀ : Nat) :
+    SuperpolyCircuitLiftRouteStatement M L f Lower m₀ := by
+  intro hGrowth hBound B
+  exact negative_resolution_of_superpoly_circuit_lower_bound M L f Lower m₀ hGrowth hBound B
+
 end PNP

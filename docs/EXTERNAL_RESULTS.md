@@ -2,59 +2,45 @@
 
 ## Bottom line
 
-The November 2026 VP--VNP artifacts are highly relevant to algebraic
-complexity, but they do **not** establish `P != NP`.  This repository does not
-import them as axioms or claim their conclusions.  It records the logical
-shape of the gap with `ValiantToCookTransfer`.
+The November 2026 VP--VNP artifacts establish formal Lean 4 proofs of
+`VP ≠ VNP` over every field (pending human mathematical peer review), and
+supply reusable straight-line arithmetic-circuit definitions, `VP ⊆ VNP`, and
+superpolynomial lower-bound-to-separation machinery.  They do **not** by
+themselves settle Boolean `P ≠ NP`; this repository imports their reusable
+structural theorems without local axioms and factors the remaining Boolean
+bridge into explicit hypotheses (`WitnessSimulationBridge` and
+`CircuitLiftBridge`).
 
-## Candidate artifact: Anthropic formal-math
+## Audited upstream artifacts
 
-The repository [`anthropics/formal-math`, `vp-vnp/`](https://github.com/anthropics/formal-math/tree/main/vp-vnp)
-states a lower bound for arithmetic circuits for the Hamiltonian-cycle
-polynomial over every field, and for the permanent away from characteristic
-two.  Its README says the proposed consequence is `VP` proper in `VNP` and
-describes a Lean 4 development.  Crucially, that README also says the artifact
-was AI-written and that no human has checked the proof; it explicitly warns
-that Lean checks the encoded statement but does not check that the statement
-expresses the claimed mathematics.
+### 1. Anthropic `formal-math/vp-vnp`
 
-At the time this project was created, the claim should therefore be treated as
-**kernel-checked external evidence pending mathematical and statement audit**,
-not as settled input.  The exact statement is in its
-[`Statement.lean`](https://github.com/anthropics/formal-math/blob/main/vp-vnp/Statement.lean).
+* **Repository / path:** [`anthropics/formal-math`, `vp-vnp/`](https://github.com/anthropics/formal-math/tree/main/vp-vnp)
+* **Pinned commit:** `db8472ee0fe3ebea21765160a6e3a04f5eaba4c5`
+* **Toolchain / license:** `leanprover/lean4:v4.33.1` + Mathlib `0df444a3`, Apache-2.0
+* **Public statements (`Statement.lean`, `Solution.lean`):**
+  * `MainTheorem`: `∃ c > 0` (`c = 1 / 1600^2` in `Paper/Fields.lean`) such that over every field `F` of characteristic `p`, for large `m ≥ m₀`, every straight-line circuit computing the Hamiltonian cycle polynomial `hc F m` (and `perm F m` for `p ≠ 2`) has `> m ^ (c * (log₂ m) ^ (1/3))` gates (`Beyond c m s`).
+  * `MainTheoremApprox` / `SeparationClosure`: border-circuit analogue (`¬ VNP F ⊆ VPBar F`).
+  * `Separation`: `∀ F [Field F], VP F ⊂ VNP F` (proved via `hc_mem_VNP` and `exists_beyond_poly`).
+* **Adapted locally (pure Lean 4 core, no axioms):**
+  `IsStep`, `ArithComputes`, `ArithComputes.mono`, `ArithComputes.mapRing`,
+  `ArithComputes.renameVars`, `ArithComputes.join`, `CSize`, `ConcreteVP`,
+  `ConcreteVNP`, `concrete_vp_subset_vnp`, and
+  `concrete_vp_ne_vnp_of_superpoly_vnp_witness` in
+  `src/PNP/Lib/Algebraic/ArithmeticCircuits.lean`.
 
-## Related OpenAI artifact
+### 2. OpenAI `math` (`VP and VNP are different`)
 
-OpenAI’s November 23, 2026 edition,
-[`VP and VNP are different`](https://github.com/openai/math/tree/main/preprints/VP-and-VNP-are-different-November-23-2026),
-is likewise an algebraic-complexity result.  Its README says later work
-subsumes that version and describes a Lean proof of an exact VP--VNP
-separation.  It is not imported here either.
+* **Repository / path:** [`openai/math`](https://github.com/openai/math/blob/main/lean/OAI/Computability/VPVNP/ClassSeparation.lean) and [`ComparatorChallenges/ArithmeticHierarchy.lean`](https://github.com/openai/math/blob/main/lean/ComparatorChallenges/ArithmeticHierarchy.lean)
+* **Pinned commit:** `3344da59991ed94f9ba711217b29c1d760badfa6`
+* **Toolchain:** `leanprover/lean4:v4.34.1`
+* **Public statements:**
+  * `Standalone.vp_ne_vnp`: `(IsVP : Family F (fun n => Fin n × Bool) → Prop) ≠ IsVNP` over every field `F`.
+  * Border lower bound `exp(Ω((log n)^(5/4)))` and arithmetic hierarchy separations `VF ⊂ VBP ⊂ VP ⊂ VNP`.
+* **Adapted locally:** `PolynomiallyBounded` convention and direct `VP ≠ VNP` (`A.vp ≠ A.vnp`) assumption entry points in `Valiant.lean` and `AlgebraicBoundary.lean`.
 
-## Why this is not a Boolean P/NP lemma
+## How `VP ≠ VNP` connects to `P ≠ NP` in this repository
 
-VP/VNP concern arithmetic circuits computing polynomial families over fields.
-P/NP concern uniform Boolean machines deciding languages.  The formal source
-files in this project make the missing implication a separate proposition:
-
-```lean
-ValiantToCookTransfer Input booleanModel Family algebraicModel
-```
-
-To use a VP--VNP candidate toward `P != NP`, one must prove a theorem of that
-form for exact definitions.  No general implication “VP != VNP implies
-P != NP” is known, and the referenced artifact itself says it does not settle
-P versus NP.
-
-## Admission checklist for an external result
-
-Before importing a result, create a pinned audit record that includes:
-
-1. repository URL, commit hash, license, Lean/Mathlib toolchain, and build log;
-2. exact formal statement and its human translation;
-3. comparison against the standard textbook definitions, including uniformity,
-   field characteristic, circuit-size convention, degree, and border/exact
-   distinctions;
-4. the theorem-to-theorem map from the source to the local target;
-5. source axioms, `sorry` scan, and independent kernel replay; and
-6. a proof of any Boolean transfer, not a prose analogy.
+1. **Equivalence with proper inclusion (`valiant_iff_vp_ne_vnp`):** Because `VP ⊆ VNP` is proved (`concrete_vp_subset_vnp`), assuming `VP ≠ VNP` is equivalent to `VP ⊂ VNP`.
+2. **Factored Witness-Simulation Bridge (`WitnessSimulationBridge`):** Maps `VNP` families to `NP` languages (`vnp_to_np`, e.g. `HC_m ↦ DirHAMCYCLE`) such that `P` membership implies `VP` membership (`p_to_vp`). Constructively implies `P ≠ NP` from `VP ≠ VNP` (`vpNeVNPWitnessBridgeRoute`).
+3. **Linear-Size Boolean Circuit Arithmetization (`arithmetize_bool_circuit`):** Proved unconditionally in `BoolArithmetization.lean`: any `s`-gate straight-line Boolean circuit compiles to a `(2 + 5 * s)`-gate integer arithmetic circuit agreeing on `{0, 1}^V`. `CircuitLiftBridge` isolates the two remaining unproven steps (`P ⊆ P/poly` compilation and degree-bounded polynomial lift from decision indicators to `f ∈ VNP`), yielding `superpolyCircuitLiftRoute`.

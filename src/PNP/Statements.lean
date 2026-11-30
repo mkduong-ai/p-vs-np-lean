@@ -29,4 +29,30 @@ def AlgebraicTransferRouteStatement (M : ComplexityModel Input)
     (A : AlgebraicModel Family) : Prop :=
   ValiantToCookTransfer Input M Family A → ValiantConjecture A → NegativeResolution M
 
+def ConcreteVPSubsetVNPStatement {R : Type u} (ops : SemiringOps R) : Prop :=
+  ClassSubset (ConcreteVP ops) (ConcreteVNP ops)
+
+def ConcreteSuperpolySeparationStatement {R : Type u} (ops : SemiringOps R)
+    (f : ArithFamily R) (Lower : Nat → Nat → Prop) (m₀ : Nat) : Prop :=
+  IsConcreteVNP ops f → SuperpolyGrowth Lower m₀ →
+    HasCircuitLowerBound ops f Lower m₀ → ConcreteVP ops ≠ ConcreteVNP ops
+
+def BoolCircuitArithmetizationStatement {V : Type u} (b : BoolExpr V) (s : Nat) : Prop :=
+  BoolComputes b s →
+    ArithComputes b.toPoly (2 + 5 * s) ∧
+      ∀ x : V → Bool,
+        b.toPoly.eval intSemiringOps (bitEnv x) = if b.eval x then 1 else 0
+
+def VPNeVNPWitnessBridgeRouteStatement (M : ComplexityModel Input)
+    (A : AlgebraicModel Family) : Prop :=
+  WitnessSimulationBridge Input M Family A → A.vp ≠ A.vnp → NegativeResolution M
+
+def SuperpolyCircuitLiftRouteStatement (M : ComplexityModel Input)
+    (L : Language Input) (f : ArithFamily Int)
+    (Lower : Nat → Nat → Prop) (m₀ : Nat) : Prop :=
+  SuperpolyGrowth Lower m₀ →
+    HasCircuitLowerBound intSemiringOps f Lower m₀ →
+    CircuitLiftBridge Input M L f →
+    NegativeResolution M
+
 end PNP
