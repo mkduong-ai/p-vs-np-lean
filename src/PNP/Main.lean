@@ -58,4 +58,23 @@ theorem superpolyCircuitLiftRoute (M : ComplexityModel Input)
   intro hGrowth hBound B
   exact negative_resolution_of_superpoly_circuit_lower_bound M L f Lower m₀ hGrowth hBound B
 
+theorem canonicalPSubsetNP : CanonicalPSubsetNPStatement :=
+  canonical_p_subset_np
+
+theorem canonicalPSubsetPPoly : CanonicalPSubsetPPolyStatement :=
+  canonical_p_subset_p_poly
+
+theorem hcInConcreteVNP : HCInConcreteVNPStatement :=
+  hc_in_concrete_vnp
+
+theorem cookLevinCircuitSAT : CookLevinCircuitSATStatement :=
+  cook_levin_circuit_sat
+
+theorem timeHierarchyDiagonalization (f g : Nat → Nat) :
+    TimeHierarchyDiagonalizationStatement f g :=
+  time_hierarchy_diagonalization f g
+
+theorem dtimeZeroStrictSubsetOne : DTIMEZeroStrictSubsetOneStatement :=
+  dtime_zero_strict_subset_dtime_one
+
 end PNP

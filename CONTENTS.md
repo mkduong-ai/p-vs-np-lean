@@ -8,8 +8,14 @@
 | `src/PNP/Lib/Algebraic/Valiant.lean` | Abstract VP/VNP boundary and `WitnessSimulationBridge` | No |
 | `src/PNP/Lib/Algebraic/ArithmeticCircuits.lean` | Concrete straight-line circuits, `ConcreteVP`/`ConcreteVNP`, lower-bound separation | No |
 | `src/PNP/Lib/Algebraic/BoolArithmetization.lean` | Boolean straight-line circuits and `(2 + 5s)`-gate integer arithmetization | No |
+| `src/PNP/Lib/Algebraic/HamiltonianCycle.lean` | Explicit `hcFamily` and `hc_in_concrete_vnp` (`HC_m ∈ IsConcreteVNP` over `Int`) | No |
 | `src/PNP/Lib/Audit/ExternalArtifacts.lean` | Version-pinned external-result metadata (Anthropic & OpenAI Nov 2026) | No |
 | `src/PNP/PvsNP/Canonical/BooleanProblem.lean` | Boolean target propositions | Yes |
+| `src/PNP/PvsNP/Canonical/Machines.lean` | `BitString`, 3-tape `TM`, tape/head bounds, and `CanonicalP` | Yes |
+| `src/PNP/PvsNP/Canonical/Verifiers.lean` | `CanonicalNP`, `canonical_p_subset_np`, and `canonicalModel` | Yes |
+| `src/PNP/PvsNP/Canonical/Circuits.lean` | `TM`-to-`BoolExpr` DAG compiler and `canonical_p_subset_p_poly` (`P ⊆ P/poly`) | Yes |
+| `src/PNP/PvsNP/Canonical/CookLevin.lean` | `CircuitSAT` and `cook_levin_circuit_sat` reduction from `CanonicalNP` | Yes |
+| `src/PNP/PvsNP/Canonical/TimeHierarchy.lean` | `DTIME`, `time_hierarchy_diagonalization`, and `dtime_zero_strict_subset_dtime_one` | Yes |
 | `src/PNP/PvsNP/Routes/Completeness.lean` | NP-complete-language route | Yes |
 | `src/PNP/PvsNP/Routes/LowerBound.lean` | NP witness route | Yes |
 | `src/PNP/PvsNP/Routes/AlgebraicBoundary.lean` | Conditional algebraic and circuit-lift routes from `VP ≠ VNP` to `P ≠ NP` | Yes |

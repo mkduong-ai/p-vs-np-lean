@@ -18,6 +18,12 @@
 | `concrete_vp_ne_vnp_of_superpoly_vnp_witness` | `Lib/Algebraic/ArithmeticCircuits` | proved, conditional | Superpolynomial VNP lower bound separates `ConcreteVP` and `ConcreteVNP` |
 | `arithmetize_bool_circuit` | `Lib/Algebraic/BoolArithmetization` | proved | `s`-gate Boolean DAG compiles to `(2 + 5s)`-gate `Int` circuit |
 | `isConcreteVP_of_p_via_arithmetization` | `Lib/Algebraic/BoolArithmetization` | proved, conditional | `P ⟹ IsConcreteVP` given `CircuitLiftBridge` |
+| `hc_in_concrete_vnp` | `Lib/Algebraic/HamiltonianCycle` | proved | Concrete witness circuit proving `hcFamily ∈ IsConcreteVNP` over `Int` |
+| `canonical_p_subset_np` | `PvsNP/Canonical/Verifiers` | proved | `CanonicalP ⊆ CanonicalNP` on 3-tape `TM` + `canonicalModel` |
+| `canonical_p_subset_p_poly` | `PvsNP/Canonical/Circuits` | proved | `P ⊆ P/poly`: `CanonicalP` compiled to polynomial-size `BoolExpr (Fin n)` circuits |
+| `cook_levin_circuit_sat` | `PvsNP/Canonical/CookLevin` | proved | Cook–Levin polynomial-size `CircuitSAT` reduction from `CanonicalNP` |
+| `time_hierarchy_diagonalization` | `PvsNP/Canonical/TimeHierarchy` | proved, conditional | `DTIME` diagonalization given `ClockedUniversalSimulator` |
+| `dtime_zero_strict_subset_dtime_one` | `PvsNP/Canonical/TimeHierarchy` | proved | Concrete `DTIME (fun _ => 0) ⊊ DTIME (fun _ => 1)` separation on `TM` |
 | `positive_resolution_of_complete_language_in_p` | `PvsNP/Routes/Completeness` | proved | Applies completeness to Boolean target |
 | `negative_resolution_of_np_witness` | `PvsNP/Routes/LowerBound` | proved | Applies witness to Boolean target |
 | `negative_resolution_of_valiant_and_transfer` | `PvsNP/Routes/AlgebraicBoundary` | proved, conditional | Requires a transfer theorem |
@@ -32,13 +38,17 @@
 | `boolCircuitArithmetization` | `Main` | public theorem | Public Boolean-to-arithmetic DAG compilation contract |
 | `vpNeVNPWitnessBridgeRoute` | `Main` | public theorem | Public `VP ≠ VNP ⟹ P ≠ NP` witness-bridge contract |
 | `superpolyCircuitLiftRoute` | `Main` | public theorem | Public superpolynomial circuit-lift `P ≠ NP` contract |
+| `canonicalPSubsetNP` | `Main` | public theorem | Public `CanonicalP ⊆ CanonicalNP` contract |
+| `canonicalPSubsetPPoly` | `Main` | public theorem | Public `P ⊆ P/poly` contract |
+| `hcInConcreteVNP` | `Main` | public theorem | Public `hcFamily ∈ IsConcreteVNP` contract |
+| `cookLevinCircuitSAT` | `Main` | public theorem | Public Cook–Levin `CircuitSAT` reduction contract |
+| `timeHierarchyDiagonalization` | `Main` | public theorem | Public `DTIME` diagonalization contract |
+| `dtimeZeroStrictSubsetOne` | `Main` | public theorem | Public `DTIME 0 ⊊ DTIME 1` separation contract |
 
-## Required, not yet formalized
+## Remaining open obligations
 
 | Obligation | Intended location | Blocks |
 | --- | --- | --- |
-| Binary strings, encodings, deterministic machines, bounded runs | `PvsNP/Canonical/Machines/` | Canonical definition of P |
-| Nondeterministic machines/verifiers and equivalence | `PvsNP/Canonical/Verifiers/` | Canonical definition of NP |
-| `P ⊆ P/poly` (Turing machine to `BoolComputes` compilation) | `PvsNP/Canonical/Circuits/` | `CircuitLiftBridge.boolFamilyOfP` |
+| Poly-time `TM` reduction closure (`ReductionModel BitString canonicalModel`) | `PvsNP/Canonical/CookLevin` | Wiring `CircuitSAT` into `ReductionModel` |
+| Explicit universal `TM` simulator (`ClockedUniversalSimulator` for `n^k` vs `n^k'`) | `PvsNP/Canonical/TimeHierarchy` | Unconditional super-constant `DTIME` hierarchy |
 | Degree-bounded lift from `{0,1}` circuits to `HC_m` / `VNP` family | `PvsNP/Routes/AlgebraicBoundary` | `CircuitLiftBridge.liftArithmetizedToVP` |
-| Explicit `HC_m ∈ IsConcreteVNP` over `Int` | `Lib/Algebraic/HamiltonianCycle.lean` | Concrete witness instantiation |

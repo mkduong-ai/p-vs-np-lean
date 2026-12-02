@@ -11,15 +11,19 @@ deliberately does **not** claim a proof of either `P = NP` or `P != NP`.
 | --- | --- |
 | Lean kernel-checkable scaffold | Included |
 | Formal proof of `P = NP` or `P != NP` | Not present |
-| Fully faithful Turing-machine / bit-cost formalization | Planned; not yet present |
+| Canonical 3-tape `TM` (`CanonicalP`, `CanonicalNP`, `P ⊆ P/poly`) | Included (`PNP/PvsNP/Canonical/`) |
+| Cook--Levin `CircuitSAT` reduction (`CanonicalNP`) | Included (`CookLevin.lean`) |
+| `DTIME` diagonalization & `DTIME 0 ⊊ DTIME 1` | Included (`TimeHierarchy.lean`) |
+| Explicit `HC_m ∈ IsConcreteVNP` over `Int` | Included (`HamiltonianCycle.lean`) |
 | VP--VNP result used as an axiom | No |
 | VP--VNP-to-`P != NP` transfer theorem | Not known; made explicit as an assumption |
 
-The current executable Lean code proves only sound *conditional* facts, such
-as: a polynomial-time algorithm for an NP-complete language implies `P = NP`
-(provided the stated reduction interface is sound), an NP language outside P
-implies `P != NP`, `ConcreteVP ⊆ ConcreteVNP`, a `(2 + 5s)`-gate integer
-arithmetization of `s`-gate Boolean circuits, and conditional `VP != VNP` /
+The current executable Lean code proves concrete foundations alongside conditional
+routes: canonical 3-tape Turing-machine `CanonicalP ⊆ CanonicalNP` and
+`P ⊆ P/poly` circuit compilation, Cook--Levin `CircuitSAT` reduction from
+`CanonicalNP`, `DTIME` diagonalization and `DTIME 0 ⊊ DTIME 1`, explicit
+`hcFamily ∈ IsConcreteVNP` over `Int`, `ConcreteVP ⊆ ConcreteVNP`, a `(2 + 5s)`-gate
+integer arithmetization of `s`-gate Boolean circuits, and conditional `VP != VNP` /
 superpolynomial circuit lower-bound routes to `P != NP` via explicit
 `WitnessSimulationBridge` or `CircuitLiftBridge` assumptions.  These are
 foundations for a real proof, not a solution.
@@ -41,9 +45,16 @@ src/
       Valiant.lean             # VP--VNP boundary & WitnessSimulationBridge
       ArithmeticCircuits.lean  # concrete circuits, ConcreteVP/ConcreteVNP
       BoolArithmetization.lean # Boolean DAG to (2 + 5s)-gate Int circuit
+      HamiltonianCycle.lean    # explicit HC_m in IsConcreteVNP over Int
     Audit/ExternalArtifacts.lean
   PNP/PvsNP/                   # target-specific P-vs-NP development
-    Canonical/BooleanProblem.lean
+    Canonical/
+      BooleanProblem.lean      # target PositiveResolution / NegativeResolution
+      Machines.lean            # BitString, 3-tape TM, CanonicalP
+      Verifiers.lean           # CanonicalNP, canonical_p_subset_np, canonicalModel
+      Circuits.lean            # TM-to-BoolExpr compiler, P ⊆ P/poly
+      CookLevin.lean           # CircuitSAT reduction from CanonicalNP
+      TimeHierarchy.lean       # DTIME diagonalization & DTIME 0 ⊊ DTIME 1
     Routes/Completeness.lean   # eventual Cook--Levin/SAT route
     Routes/LowerBound.lean     # eventual NP-not-in-P witness route
     Routes/AlgebraicBoundary.lean

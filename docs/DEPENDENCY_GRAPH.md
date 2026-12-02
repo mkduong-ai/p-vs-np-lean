@@ -5,16 +5,16 @@ routes.  “Open” means it is not supplied here.  A new theorem may be added o
 after its dependencies and exact formal statement are recorded.
 
 ```text
-Canonical machine semantics (Open)
-  ├── Polynomial bounds and encoding invariance (Open)
-  ├── Verifier characterization of NP (Open)
-  ├── P ⊆ NP (formal scaffold: p_subset_np)
-  ├── Polynomial-time reductions (Open)
-  │     └── P pullback under reductions (abstracted: ReductionModel.pullbackP)
-  └── Cook--Levin theorem (Open)
-        └── SAT is NP-complete (Open)
-              └── SAT ∈ P (Open algorithm + running-time proof)
-                    └── P = NP (formal: p_eq_np_of_np_complete_in_p)
+Canonical 3-tape TM semantics (formal: Machines.lean, Verifiers.lean)
+  ├── CanonicalP ⊆ CanonicalNP (formal: canonical_p_subset_np)
+  ├── P ⊆ P/poly Boolean circuit compilation (formal: Circuits.lean, canonical_p_subset_p_poly)
+  ├── Cook--Levin CircuitSAT reduction (formal: CookLevin.lean, cook_levin_circuit_sat)
+  │     └── TM-computed poly-time ReductionModel closure (Open)
+  │           └── SAT ∈ P ⟹ P = NP (formal: p_eq_np_of_np_complete_in_p)
+  └── Time hierarchy diagonalization (formal: TimeHierarchy.lean)
+        ├── Concrete DTIME 0 ⊊ DTIME 1 (formal: dtime_zero_strict_subset_dtime_one)
+        └── Explicit Universal TM simulator (Open: ClockedUniversalSimulator)
+              └── DTIME f ⊊ DTIME g (formal: time_hierarchy_diagonalization)
 
 NP witness L (Open)
   ├── L ∈ NP (Open)
@@ -23,12 +23,13 @@ NP witness L (Open)
 
 Concrete straight-line arithmetic circuits (formal: ArithmeticCircuits.lean)
   ├── ConcreteVP ⊆ ConcreteVNP (formal: concrete_vp_subset_vnp)
+  ├── Explicit HC_m ∈ ConcreteVNP over Int (formal: HamiltonianCycle.lean, hc_in_concrete_vnp)
   ├── Superpolynomial VNP lower bound (external assumption: HC_m / Perm_m)
   │     └── ConcreteVP ≠ ConcreteVNP (formal: concrete_vp_ne_vnp_of_superpoly_vnp_witness)
   ├── Route 3A: WitnessSimulationBridge (VNP → NP, P → VP) + VP ≠ VNP
   │     └── P != NP (formal: negative_resolution_of_vp_ne_vnp_and_witness_bridge)
   └── Route 3B: Bool-to-Int DAG arithmetization (formal: arithmetize_bool_circuit, 2 + 5s gates)
-        ├── P ⊆ P/poly Boolean circuit compilation (Open: CircuitLiftBridge.boolFamilyOfP)
+        ├── P ⊆ P/poly Boolean circuit compilation (formal: canonical_p_subset_p_poly)
         └── Degree-bounded lift from {0,1} circuits to target VNP family (Open: liftArithmetizedToVP)
               └── P != NP (formal: negative_resolution_of_superpoly_circuit_lower_bound)
 ```
@@ -51,6 +52,12 @@ Concrete straight-line arithmetic circuits (formal: ArithmeticCircuits.lean)
 | `CircuitLiftBridge` | hypothesis structure | Factored `P ⊆ P/poly` + degree-bounded algebraic lift |
 | `negative_resolution_of_vp_ne_vnp_and_witness_bridge` | theorem | Constructive `VP ≠ VNP ⟹ P ≠ NP` via witness simulation |
 | `negative_resolution_of_superpoly_circuit_lower_bound` | theorem | Superpolynomial circuit lower bound + circuit lift implies `P ≠ NP` |
+| `hc_in_concrete_vnp` | theorem | Explicit `hcFamily ∈ IsConcreteVNP` over `Int` |
+| `canonical_p_subset_np` | theorem | `CanonicalP ⊆ CanonicalNP` on the 3-tape `TM` model |
+| `canonical_p_subset_p_poly` | theorem | `P ⊆ P/poly`: polynomial-size `BoolExpr` compilation of `CanonicalP` |
+| `cook_levin_circuit_sat` | theorem | Cook–Levin polynomial-size `CircuitSAT` reduction from `CanonicalNP` |
+| `time_hierarchy_diagonalization` | theorem | `DTIME` diagonalization from `ClockedUniversalSimulator` |
+| `dtime_zero_strict_subset_dtime_one` | theorem | Unconditional `DTIME 0 ⊊ DTIME 1` separation on `TM` |
 
 ## Barriers that any claimed lower-bound route must address
 

@@ -42,14 +42,13 @@ Mathlib / Lean core / reviewed external projects
 
 ## Current route order
 
-1. Implement binary encodings and time-bounded machines.
-2. Prove the verifier characterization and `P ⊆ NP` from those machines.
-3. Implement polynomial many-one reductions and their composition.
-4. Formalize Cook--Levin and the NP-completeness of SAT.
-5. Only then can an alleged polynomial SAT algorithm instantiate the
-   completeness route.
-6. In parallel, any lower-bound route must specify its language and exact
-   deterministic model before it can use the witness route.
+1. ~~Implement binary encodings and time-bounded machines.~~ (`Canonical/Machines.lean`)
+2. ~~Prove the verifier characterization and `P ⊆ NP` from those machines.~~ (`Canonical/Verifiers.lean`)
+3. ~~Compile polynomial-time `TM`s to polynomial-size Boolean circuits (`P ⊆ P/poly`).~~ (`Canonical/Circuits.lean`)
+4. ~~Formalize Cook--Levin `CircuitSAT` reduction from `CanonicalNP`.~~ (`Canonical/CookLevin.lean`)
+5. Implement `TM`-computed polynomial many-one reductions, their composition, and `CircuitSAT ∈ CanonicalNP` to instantiate `ReductionModel BitString canonicalModel`.
+6. Only then can an alleged polynomial SAT algorithm instantiate the completeness route.
+7. In parallel, any lower-bound route must specify its language and exact deterministic model before it can use the witness route (with `Canonical/TimeHierarchy.lean` providing `DTIME` diagonalization and `DTIME 0 ⊊ DTIME 1`).
 
 The VP--VNP route is intentionally isolated: it needs an independently proved
 Boolean transfer theorem, not an analogy between the two subjects.

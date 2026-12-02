@@ -1,6 +1,9 @@
 import PNP.PvsNP.Routes.Completeness
 import PNP.PvsNP.Routes.LowerBound
 import PNP.PvsNP.Routes.AlgebraicBoundary
+import PNP.Lib.Algebraic.HamiltonianCycle
+import PNP.PvsNP.Canonical.CookLevin
+import PNP.PvsNP.Canonical.TimeHierarchy
 
 /-!
 # Public theorem statements
@@ -54,5 +57,30 @@ def SuperpolyCircuitLiftRouteStatement (M : ComplexityModel Input)
     HasCircuitLowerBound intSemiringOps f Lower m₀ →
     CircuitLiftBridge Input M L f →
     NegativeResolution M
+
+def CanonicalPSubsetNPStatement : Prop :=
+  ∀ L : Language BitString, CanonicalP L → CanonicalNP L
+
+def CanonicalPSubsetPPolyStatement : Prop :=
+  ∀ L : Language BitString, CanonicalP L →
+    ∃ C : Nat, ∀ n : Nat, ∃ b : BoolExpr (Fin n),
+      BoolComputes b (n ^ C + C) ∧
+      ∀ x : Fin n → Bool, b.eval x = true ↔ L (List.ofFn x)
+
+def HCInConcreteVNPStatement : Prop :=
+  IsConcreteVNP intSemiringOps hcFamily
+
+def CookLevinCircuitSATStatement : Prop :=
+  ∀ L : Language BitString, CanonicalNP L →
+    ∃ C : Nat, ∃ f : BitString → CircuitSATInstance,
+      (∀ x : BitString, BoolComputes (f x).2 (x.length ^ C + C)) ∧
+      (∀ x : BitString, L x ↔ CircuitSAT (f x))
+
+def TimeHierarchyDiagonalizationStatement (f g : Nat → Nat) : Prop :=
+  ClockedUniversalSimulator f g →
+    ∃ L : Language BitString, DTIME g L ∧ ¬ DTIME f L
+
+def DTIMEZeroStrictSubsetOneStatement : Prop :=
+  ∃ L : Language BitString, DTIME (fun _ => 1) L ∧ ¬ DTIME (fun _ => 0) L
 
 end PNP

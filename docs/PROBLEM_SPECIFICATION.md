@@ -43,30 +43,25 @@ inclusion `P ⊆ NP`.  Under this interface it mechanically proves:
 and refuses to turn a VP--VNP separation into a Boolean separation without an
 explicit bridge theorem.
 
-## What is deliberately abstract and therefore not yet a full formalization
+## What is now formalized vs. still open
 
-The current interface does **not** yet prove that its intended Turing-machine
-interpretation has the definitions above.  In particular, the following work
-is required before calling it a full model of the problem:
+`PNP.PvsNP.Canonical` now formalizes concrete 3-tape Turing machines (`TM` in
+`Machines.lean`), `CanonicalP`, `CanonicalNP`, `canonical_p_subset_np`
+(`Verifiers.lean`), `canonical_p_subset_p_poly` (`Circuits.lean`), the
+Cook--Levin `CircuitSAT` reduction from `CanonicalNP` (`CookLevin.lean`), and
+`DTIME` diagonalization + `DTIME 0 ⊊ DTIME 1` (`TimeHierarchy.lean`).
 
-1. Define finite binary strings, deterministic multi-tape (or an explicitly
-   equivalent) Turing machines, configurations, and bounded runs.
-2. Define time complexity with an explicit polynomial witness, including the
-   encoding-size convention.
-3. Define nondeterministic machines or verifiers, witness-length bounds, and
-   prove the verifier/nondeterministic-machine equivalence.
-4. Prove `P ⊆ NP` from the actual machine definitions by using an empty
-   witness.
-5. Define polynomial-time many-one reductions and prove their composition and
-   pullback closure for `P`.
-6. Formalize Cook--Levin, including the SAT encoding, its correctness, size
-   bound, and construction-time bound.
-7. Prove SAT is in NP and NP-complete in that exact model.
-8. Audit all universe, nonuniformity, promise-problem, randomized, and oracle
+The following work remains open before calling it a complete end-to-end
+complexity-theoretic library:
+
+1. Wire `TM`-computed polynomial-time many-one reductions, composition, and
+   `CircuitSAT ∈ CanonicalNP` into `ReductionModel BitString canonicalModel`.
+2. Construct an explicit universal `TM` simulator instantiating
+   `ClockedUniversalSimulator` for super-constant `DTIME` hierarchies.
+3. Prove degree-bounded lifting in `CircuitLiftBridge.liftArithmetizedToVP`
+   (or a direct `NP \ P` lower bound).
+4. Audit all universe, nonuniformity, promise-problem, randomized, and oracle
    choices so that none silently changes the question.
-
-Until these are done, `ComplexityModel` is a verified logical scaffold—not a
-claim that the canonical definitions have been fully implemented.
 
 ## Scope boundaries
 
