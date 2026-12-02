@@ -58,6 +58,12 @@ Concrete straight-line arithmetic circuits (formal: ArithmeticCircuits.lean)
 | `cook_levin_circuit_sat` | theorem | Cook–Levin polynomial-size `CircuitSAT` reduction from `CanonicalNP` |
 | `time_hierarchy_diagonalization` | theorem | `DTIME` diagonalization from `ClockedUniversalSimulator` |
 | `dtime_zero_strict_subset_dtime_one` | theorem | Unconditional `DTIME 0 ⊊ DTIME 1` separation on `TM` |
+| `decode_encodeFlatCircuit` | theorem | Prefix-free binary encoding roundtrip for `FlatCircuit` |
+| `positive_resolution_iff_sat_in_p` | theorem | `P = NP ↔ CanonicalP S` for `NPComplete` `S` |
+| `negative_resolution_iff_direct_lower_bound` | theorem | `P ≠ NP ↔ ∃ L, CanonicalNP L ∧ ¬ CanonicalP L` |
+| `positive_iff_not_negative` | theorem | `PositiveResolution M ↔ ¬ NegativeResolution M` |
+| `sat_solver_refutes_direct_lower_bound` | theorem | `SatSolverWitness` refutes every direct lower-bound witness |
+| `sat_solver_refutes_algebraic_lower_bound` | theorem | `SatSolverWitness` + `CircuitLiftBridge` refutes superpolynomial algebraic lower bounds |
 
 ## Barriers that any claimed lower-bound route must address
 

@@ -44,6 +44,12 @@
 | `cookLevinCircuitSAT` | `Main` | public theorem | Public Cook–Levin `CircuitSAT` reduction contract |
 | `timeHierarchyDiagonalization` | `Main` | public theorem | Public `DTIME` diagonalization contract |
 | `dtimeZeroStrictSubsetOne` | `Main` | public theorem | Public `DTIME 0 ⊊ DTIME 1` separation contract |
+| `positiveResolutionIffSatInP` | `Main` | public theorem | Public `P = NP ↔ CanonicalP S` contract |
+| `negativeResolutionIffDirectLowerBound` | `Main` | public theorem | Public `P ≠ NP ↔ ∃ L ∈ NP \ P` contract |
+| `positiveIffNotNegative` | `Main` | public theorem | Public `PositiveResolution ↔ ¬ NegativeResolution` contract |
+| `satSolverRefutesDirectLowerBound` | `Main` | public theorem | Public `SatSolverWitness` refutes direct lower bound contract |
+| `satSolverRefutesAlgebraicLowerBound` | `Main` | public theorem | Public `SatSolverWitness` refutes algebraic lower bound contract |
+| `decode_encodeFlatCircuit` | `PvsNP/Canonical/Encodings` | proved | Prefix-free binary roundtrip for `FlatCircuit` / `FlatCircuitSAT` |
 
 ## Remaining open obligations
 

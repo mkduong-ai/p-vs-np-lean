@@ -54,10 +54,15 @@ src/
       Verifiers.lean           # CanonicalNP, canonical_p_subset_np, canonicalModel
       Circuits.lean            # TM-to-BoolExpr compiler, P ⊆ P/poly
       CookLevin.lean           # CircuitSAT reduction from CanonicalNP
+      Encodings.lean           # Binary encodings for FlatCircuit / FlatCircuitSAT
       TimeHierarchy.lean       # DTIME diagonalization & DTIME 0 ⊊ DTIME 1
-    Routes/Completeness.lean   # eventual Cook--Levin/SAT route
-    Routes/LowerBound.lean     # eventual NP-not-in-P witness route
-    Routes/AlgebraicBoundary.lean
+    Routes/
+      Completeness.lean        # eventual Cook--Levin/SAT route
+      LowerBound.lean          # eventual NP-not-in-P witness route
+      AlgebraicBoundary.lean   # VP ≠ VNP & circuit-lift routes
+      UpperBound/SatSolverRoute.lean         # P = NP iff NP-complete S ∈ P
+      DirectLowerBound/CandidateRoute.lean   # P ≠ NP iff ∃ L ∈ NP \ P
+      Unified.lean                           # cross-route equivalences & refutations
   PNP/Statements.lean          # compact public propositions
   PNP/Main.lean                # proofs of all public propositions
   PNP.lean                     # default aggregate target

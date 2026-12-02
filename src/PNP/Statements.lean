@@ -3,7 +3,9 @@ import PNP.PvsNP.Routes.LowerBound
 import PNP.PvsNP.Routes.AlgebraicBoundary
 import PNP.Lib.Algebraic.HamiltonianCycle
 import PNP.PvsNP.Canonical.CookLevin
+import PNP.PvsNP.Canonical.Encodings
 import PNP.PvsNP.Canonical.TimeHierarchy
+import PNP.PvsNP.Routes.Unified
 
 /-!
 # Public theorem statements
@@ -82,5 +84,29 @@ def TimeHierarchyDiagonalizationStatement (f g : Nat → Nat) : Prop :=
 
 def DTIMEZeroStrictSubsetOneStatement : Prop :=
   ∃ L : Language BitString, DTIME (fun _ => 1) L ∧ ¬ DTIME (fun _ => 0) L
+
+def PositiveResolutionIffSatInPStatement (S : Language BitString)
+    (R : ReductionModel BitString canonicalModel) : Prop :=
+  NPComplete BitString canonicalModel R S →
+    (PositiveResolution canonicalModel ↔ CanonicalP S)
+
+def NegativeResolutionIffDirectLowerBoundStatement : Prop :=
+  NegativeResolution canonicalModel ↔
+    ∃ L : Language BitString, CanonicalNP L ∧ ¬ CanonicalP L
+
+def PositiveIffNotNegativeStatement (M : ComplexityModel Input) : Prop :=
+  PositiveResolution M ↔ ¬ NegativeResolution M
+
+def SatSolverRefutesDirectLowerBoundStatement (S : Language BitString)
+    (R : ReductionModel BitString canonicalModel) : Prop :=
+  SatSolverWitness S R → ¬ (∃ L : Language BitString, CanonicalNP L ∧ ¬ CanonicalP L)
+
+def SatSolverRefutesAlgebraicLowerBoundStatement (S : Language BitString)
+    (R : ReductionModel BitString canonicalModel)
+    (L : Language BitString) (f : ArithFamily Int)
+    (Lower : Nat → Nat → Prop) (m₀ : Nat) : Prop :=
+  SatSolverWitness S R → SuperpolyGrowth Lower m₀ →
+    CircuitLiftBridge BitString canonicalModel L f →
+    ¬ HasCircuitLowerBound intSemiringOps f Lower m₀
 
 end PNP

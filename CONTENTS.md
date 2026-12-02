@@ -15,10 +15,14 @@
 | `src/PNP/PvsNP/Canonical/Verifiers.lean` | `CanonicalNP`, `canonical_p_subset_np`, and `canonicalModel` | Yes |
 | `src/PNP/PvsNP/Canonical/Circuits.lean` | `TM`-to-`BoolExpr` DAG compiler and `canonical_p_subset_p_poly` (`P ⊆ P/poly`) | Yes |
 | `src/PNP/PvsNP/Canonical/CookLevin.lean` | `CircuitSAT` and `cook_levin_circuit_sat` reduction from `CanonicalNP` | Yes |
+| `src/PNP/PvsNP/Canonical/Encodings.lean` | Prefix-free binary encodings for `FlatCircuit` and `FlatCircuitSAT` | Yes |
 | `src/PNP/PvsNP/Canonical/TimeHierarchy.lean` | `DTIME`, `time_hierarchy_diagonalization`, and `dtime_zero_strict_subset_dtime_one` | Yes |
 | `src/PNP/PvsNP/Routes/Completeness.lean` | NP-complete-language route | Yes |
 | `src/PNP/PvsNP/Routes/LowerBound.lean` | NP witness route | Yes |
 | `src/PNP/PvsNP/Routes/AlgebraicBoundary.lean` | Conditional algebraic and circuit-lift routes from `VP ≠ VNP` to `P ≠ NP` | Yes |
+| `src/PNP/PvsNP/Routes/UpperBound/SatSolverRoute.lean` | `SatSolverWitness` and `P = NP ↔ CanonicalP S` equivalence | Yes |
+| `src/PNP/PvsNP/Routes/DirectLowerBound/CandidateRoute.lean` | `DirectLowerBoundWitness` and `P ≠ NP ↔ ∃ L ∈ NP \ P` equivalence | Yes |
+| `src/PNP/PvsNP/Routes/Unified.lean` | Cross-route equivalences and mutual refutations across `P = NP` and `P ≠ NP` | Yes |
 | `src/PNP/Statements.lean` | All current public proposition definitions | Yes |
 | `src/PNP/Main.lean` | Proofs of all public propositions | Yes |
 | `src/PNP.lean` | Aggregate build target | Yes |

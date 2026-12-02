@@ -77,4 +77,29 @@ theorem timeHierarchyDiagonalization (f g : Nat → Nat) :
 theorem dtimeZeroStrictSubsetOne : DTIMEZeroStrictSubsetOneStatement :=
   dtime_zero_strict_subset_dtime_one
 
+theorem positiveResolutionIffSatInP (S : Language BitString)
+    (R : ReductionModel BitString canonicalModel) :
+    PositiveResolutionIffSatInPStatement S R :=
+  positive_resolution_iff_sat_in_p S R
+
+theorem negativeResolutionIffDirectLowerBound :
+    NegativeResolutionIffDirectLowerBoundStatement :=
+  negative_resolution_iff_direct_lower_bound
+
+theorem positiveIffNotNegative (M : ComplexityModel Input) :
+    PositiveIffNotNegativeStatement M :=
+  positive_iff_not_negative M
+
+theorem satSolverRefutesDirectLowerBound (S : Language BitString)
+    (R : ReductionModel BitString canonicalModel) :
+    SatSolverRefutesDirectLowerBoundStatement S R :=
+  sat_solver_refutes_direct_lower_bound S R
+
+theorem satSolverRefutesAlgebraicLowerBound (S : Language BitString)
+    (R : ReductionModel BitString canonicalModel)
+    (L : Language BitString) (f : ArithFamily Int)
+    (Lower : Nat → Nat → Prop) (m₀ : Nat) :
+    SatSolverRefutesAlgebraicLowerBoundStatement S R L f Lower m₀ :=
+  fun w hGrowth B => sat_solver_refutes_algebraic_lower_bound S R w L f Lower m₀ hGrowth B
+
 end PNP

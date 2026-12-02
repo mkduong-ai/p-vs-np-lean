@@ -15,3 +15,8 @@ import PNP.Main
 #print axioms PNP.cookLevinCircuitSAT
 #print axioms PNP.timeHierarchyDiagonalization
 #print axioms PNP.dtimeZeroStrictSubsetOne
+#print axioms PNP.positiveResolutionIffSatInP
+#print axioms PNP.negativeResolutionIffDirectLowerBound
+#print axioms PNP.positiveIffNotNegative
+#print axioms PNP.satSolverRefutesDirectLowerBound
+#print axioms PNP.satSolverRefutesAlgebraicLowerBound
